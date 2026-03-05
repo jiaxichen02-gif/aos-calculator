@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>阿省 AOS 自动算分（网页版）</title>
+  <style>
+    :root { font-family: system-ui, -apple-system, "Segoe UI", Arial, "PingFang SC", "Microsoft YaHei", sans-serif; }
+    body { margin: 0; background:#f6f7fb; color:#111; }
+    .wrap { max-width: 980px; margin: 24px auto; padding: 0 16px 40px; }
+    .card { background:#fff; border:1px solid #e7e8ee; border-radius: 16px; padding: 18px 18px 8px; box-shadow: 0 6px 18px rgba(0,0,0,.04); }
+    h1 { font-size: 20px; margin: 0 0 6px; }
+    .sub { color:#666; margin: 0 0 14px; font-size: 13px; }
+    .grid { display:grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    @media (max-width: 860px){ .grid{ grid-template-columns: 1fr; } }
+    .sec { border-top:1px dashed #e7e8ee; padding-top: 12px; margin-top: 12px; }
+    .sec h2 { font-size: 15px; margin: 0 0 10px; }
+    .row { display:grid; grid-template-columns: 220px 1fr; gap: 12px; align-items:center; margin-bottom: 10px; }
+    @media (max-width: 540px){ .row{ grid-template-columns: 1fr; } }
+    label { font-size: 13px; color:#333; }
+    select, input[type="number"] {
+      width: 100%; padding: 10px 12px; border:1px solid #d9dbe7; border-radius: 12px;
+      outline:none; background:#fff;
+    }
+    select:focus, input:focus { border-color:#7aa7ff; box-shadow: 0 0 0 3px rgba(122,167,255,.18); }
+    .scoreBox { display:flex; gap: 10px; align-items: stretch; margin-top: 14px; }
+    .pill { flex:1; border-radius: 16px; padding: 12px 14px; border:1px solid #e7e8ee; background:#fbfbfe; }
+    .pill b { display:block; font-size: 13px; color:#666; margin-bottom: 6px; }
+    .pill .num { font-size: 26px; font-weight: 800; }
+    .pill .hint { font-size: 12px; color:#777; margin-top: 6px; line-height: 1.3; }
+    .btns { display:flex; gap: 10px; margin-top: 12px; flex-wrap: wrap; }
+    button {
+      border:1px solid #d9dbe7; background:#fff; border-radius: 12px; padding: 10px 12px;
+      cursor:pointer; font-weight: 600;
+    }
+    button.primary { background:#2f6bff; border-color:#2f6bff; color:#fff; }
+    button:hover { filter: brightness(.98); }
+    details { margin-top: 14px; }
+    summary { cursor:pointer; color:#2f6bff; font-weight: 700; }
+    table { width:100%; border-collapse: collapse; margin: 10px 0 14px; }
+    th, td { border:1px solid #e7e8ee; padding: 8px 10px; font-size: 13px; text-align:left; }
+    th { background:#f3f5ff; }
+    .foot { color:#777; font-size: 12px; margin-top: 10px; line-height: 1.4; }
+    .tag { display:inline-block; padding: 2px 8px; border-radius: 999px; background:#eef3ff; border:1px solid #dbe6ff; color:#2f6bff; font-size: 12px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card">
+      <h1>阿省 AOS 自动算分（网页版）</h1>
+      <p class="sub">按照你提供的打分表（满分100）。选择选项即可自动计算。<span class="tag">单文件可离线</span></p>
+
+      <div class="grid">
+
+        <div>
+          <div class="sec" style="border-top:none; padding-top:0; margin-top:0;">
+            <h2>一、人力资源因素</h2>
+
+            <div class="row">
+              <label for="edu">最高学历（最高12）</label>
+              <select id="edu">
+                <option value="0">请选择</option>
+                <option value="12">博士学位（12）</option>
+                <option value="10">硕士（10）</option>
+                <option value="7">本科学位（7）</option>
+                <option value="7">技工证书/文凭（7）</option>
+                <option value="4">大专文凭证书（4）</option>
+                <option value="0">高中及以下（0）</option>
+              </select>
+            </div>
+
+            <div class="row">
+              <label for="eduLoc">完成最高学历地点（最高10）</label>
+              <select id="eduLoc">
+                <option value="0">请选择</option>
+                <option value="10">阿尔伯塔省（10）</option>
+                <option value="6">加拿大其他地区（6）</option>
+              </select>
+            </div>
+
+            <div class="row">
+              <label for="langFirst">第一语言类型</label>
+              <select id="langFirst">
+                <option value="EN">英语为第一语言</option>
+                <option value="FR">法语为第一语言</option>
+              </select>
+            </div>
+
+            <div class="row">
+              <label for="langCLB">第一语言CLB（英语最高10 / 法语最高8）</label>
+              <select id="langCLB">
+                <option value="0">CLB3及以下（0）</option>
+                <option value="4">CLB4</option>
+                <option value="5">CLB5</option>
+                <option value="6">CLB6及以上</option>
+              </select>
+            </div>
+
+            <div class="row">
+              <label for="bilingual">双语加分（最高3）</label>
+              <select id="bilingual">
+                <option value="0">不满足</option>
+                <option value="3">英语+法语同时CLB4以上（3）</option>
+              </select>
+            </div>
+
+            <div class="row">
+              <label for="expTotal">总工作经验（最高11）</label>
+              <select id="expTotal">
+                <option value="0">请选择</option>
+                <option value="11">12个月以上（11）</option>
+                <option value="7">6–11个月（7）</option>
+                <option value="3">6个月以下（3）</option>
+              </select>
+            </div>
+
+            <div class="row">
+              <label for="expCA">加拿大工作经验（最高10）</label>
+              <select id="expCA">
+                <option value="0">请选择</option>
+                <option value="10">阿省6个月以上（10）</option>
+                <option value="6">阿省以外6个月以上（6）</option>
+                <option value="0">不满足（0）</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <div class="sec" style="border-top:none; padding-top:0; margin-top:0;">
+            <h2>二、其他因素</h2>
+
+            <div class="row">
+              <label for="age">年龄（最高5）</label>
+              <select id="age">
+                <option value="0">请选择</option>
+                <option value="3">18–20（3）</option>
+                <option value="5">21–34（5）</option>
+                <option value="4">35–49（4）</option>
+                <option value="3">50+（3）</option>
+              </select>
+            </div>
+
+            <div class="row">
+              <label for="family">与阿省家庭关系（最高8）</label>
+              <select id="family">
+                <option value="0">无/不符合</option>
+                <option value="8">直系亲属在阿省且18岁以上（8）</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="sec">
+            <h2>三、经济因素（总分31）</h2>
+
+            <div class="row">
+              <label for="jobOpp">阿省工作机会（最高16）</label>
+              <select id="jobOpp">
+                <option value="0">无/不符合（0）</option>
+                <option value="10">阿省永久全职工作机会（10）</option>
+                <option value="6">阿省农村社区或特定行业工作机会（6）</option>
+                <option value="6">农村社区 RRS 支持信（6）</option>
+                <option value="6">THS 旅游项目雇主 Job Offer（6）</option>
+                <option value="6">AACF成员提供的执法工作（6）</option>
+              </select>
+            </div>
+
+            <div class="row">
+              <label for="workLoc">工作地点（最高5）</label>
+              <select id="workLoc">
+                <option value="0">卡尔加里（0）</option>
+                <option value="0">埃德蒙顿（0）</option>
+                <option value="5">RRS 乡村指定社区（5）</option>
+                <option value="5">阿省其他社区（5）</option>
+              </select>
+            </div>
+
+            <div class="row">
+              <label for="regulated">受监管职业（最高10）</label>
+              <select id="regulated">
+                <option value="0">不满足（0）</option>
+                <option value="10">有阿省Job Offer且为受监管职业（10）</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="scoreBox">
+            <div class="pill">
+              <b>总分</b>
+              <div class="num" id="totalScore">0</div>
+              <div class="hint" id="breakdownHint">请选择项目，系统会自动计算。</div>
+            </div>
+            <div class="pill">
+              <b>提醒</b>
+              <div class="hint">
+                本页面按你给的图表整理：<br/>
+                语言分会根据“第一语言类型+CLB”自动匹配英文/法文不同分值；<br/>
+                双语加分可叠加（最高3）。
+              </div>
+            </div>
+          </div>
+
+          <div class="btns">
+            <button class="primary" id="copyBtn">复制结果文本</button>
+            <button id="resetBtn">一键清空</button>
+          </div>
+        </div>
+
+      </div>
+
+      <details>
+        <summary>查看评分逻辑（可选）</summary>
+        <table>
+          <thead>
+            <tr><th>项目</th><th>说明</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>语言</td><td>英语为第一语言：CLB6+ =10 / CLB5=8 / CLB4=5 / 其余0；法语为第一语言：CLB6+ =8 / CLB5=5 / CLB4=3 / 其余0。</td></tr>
+            <tr><td>经济因素</td><td>工作机会(最高16) + 工作地点(最高5) + 受监管职业(最高10) = 31。</td></tr>
+          </tbody>
+        </table>
+      </details>
+
+      <div class="foot">
+        说明：此工具用于快速估算与沟通。实际政策口径以官方为准。
+    </div>
+  </div>
+
+  <script>
+    const $ = (id) => document.getElementById(id);
+
+    function getLangScore() {
+      const first = $("langFirst").value;     // EN / FR
+      const clb = Number($("langCLB").value); // 0 / 4 / 5 / 6(代表6及以上)
+
+      if (first === "EN") {
+        if (clb >= 6) return 10;
+        if (clb === 5) return 8;
+        if (clb === 4) return 5;
+        return 0;
+      } else { // FR
+        if (clb >= 6) return 8;
+        if (clb === 5) return 5;
+        if (clb === 4) return 3;
+        return 0;
+      }
+    }
+
+    function calc() {
+      const edu = Number($("edu").value);
+      const eduLoc = Number($("eduLoc").value);
+      const lang = getLangScore();
+      const bilingual = Number($("bilingual").value);
+      const expTotal = Number($("expTotal").value);
+      const expCA = Number($("expCA").value);
+      const age = Number($("age").value);
+      const family = Number($("family").value);
+      const jobOpp = Number($("jobOpp").value);
+      const workLoc = Number($("workLoc").value);
+      const regulated = Number($("regulated").value);
+
+      const total = edu + eduLoc + lang + bilingual + expTotal + expCA + age + family + jobOpp + workLoc + regulated;
+
+      $("totalScore").textContent = total;
+
+      const hint =
+        `学历:${edu}｜学历地点:${eduLoc}｜语言:${lang}｜双语:${bilingual}｜总工龄:${expTotal}｜加国经验:${expCA}｜年龄:${age}｜亲属:${family}｜工作机会:${jobOpp}｜工作地点:${workLoc}｜受监管:${regulated}`;
+      $("breakdownHint").textContent = hint;
+
+      return { total, edu, eduLoc, lang, bilingual, expTotal, expCA, age, family, jobOpp, workLoc, regulated };
+    }
+
+    function resetAll() {
+      ["edu","eduLoc","langFirst","langCLB","bilingual","expTotal","expCA","age","family","jobOpp","workLoc","regulated"].forEach(id => {
+        const el = $(id);
+        if (el.tagName === "SELECT") el.selectedIndex = 0;
+      });
+      $("langFirst").value = "EN";
+      $("langCLB").value = "0";
+      $("totalScore").textContent = "0";
+      $("breakdownHint").textContent = "请选择项目，系统会自动计算。";
+    }
+
+    function copyResult() {
+      const s = calc();
+      const text =
+`阿省AOS估算总分：${s.total}/100
+明细：学历${s.edu}，学历地点${s.eduLoc}，语言${s.lang}，双语${s.bilingual}，总工龄${s.expTotal}，加拿大经验${s.expCA}，年龄${s.age}，阿省亲属${s.family}，工作机会${s.jobOpp}，工作地点${s.workLoc}，受监管职业${s.regulated}`;
+      navigator.clipboard.writeText(text).then(() => {
+        alert("已复制到剪贴板，可直接发给客户。");
+      }).catch(() => {
+        prompt("复制失败，请手动复制：", text);
+      });
+    }
+
+    // Bind
+    document.querySelectorAll("select").forEach(sel => sel.addEventListener("change", calc));
+    $("copyBtn").addEventListener("click", copyResult);
+    $("resetBtn").addEventListener("click", resetAll);
+
+    // init
+    calc();
+  </script>
+</body>
+</html>
